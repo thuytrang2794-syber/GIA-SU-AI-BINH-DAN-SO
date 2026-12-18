@@ -1,0 +1,592 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kỹ năng số 1 phút & Phòng thực hành giả lập (Sandbox)</title>
+  <style>
+    :root {
+      --bg: #f4f7f6;
+      --card: #ffffff;
+      --text: #111827;
+      --primary: #0f766e;
+      --primary-light: #e6f4f1;
+      --accent: #ea580c;
+      --safe: #15803d;
+      --safe-bg: #dcfce7;
+      --danger: #dc2626;
+      --border: #d1d5db;
+    }
+
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+
+    body {
+      margin: 0;
+      padding: 14px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-size: 19px;
+      line-height: 1.45;
+    }
+
+    .container { max-width: 720px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      padding: 18px 14px;
+      background: linear-gradient(135deg, #0f766e, #0d9488);
+      color: #fff;
+      border-radius: 20px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    header h1 { margin: 0 0 6px 0; font-size: 25px; }
+    header p { margin: 0; font-size: 17px; opacity: 0.95; }
+
+    /* Thanh chuyển 2 khu vực chính */
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 14px 10px;
+      font-size: 18px;
+      font-weight: 800;
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      background: #fff;
+      color: var(--primary);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(15, 118, 110, 0.25);
+    }
+
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* Lưới bài học 1 phút */
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .lesson-grid { grid-template-columns: 1fr; }
+    }
+
+    .lesson-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.1s;
+    }
+
+    .lesson-card:hover, .lesson-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .lesson-card .badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--accent);
+      padding: 3px 8px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .lesson-card h3 { margin: 0 0 4px 0; font-size: 19px; color: var(--primary); }
+    .lesson-card p { margin: 0; font-size: 15px; color: #374151; }
+
+    /* Khung chi tiết bài học */
+    .detail-box {
+      display: none;
+      background: var(--card);
+      border: 2px solid var(--primary);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+    }
+
+    .detail-box h2 { margin: 0 0 10px 0; font-size: 22px; color: var(--primary); }
+    .step-list { padding-left: 20px; margin: 10px 0 14px 0; font-size: 18px; }
+    .step-list li { margin-bottom: 8px; }
+
+    .video-shorts-wrap {
+      max-width: 320px;
+      margin: 14px auto 0;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 3px solid var(--primary);
+      aspect-ratio: 9 / 16;
+      background: #000;
+    }
+    .video-shorts-wrap iframe { width: 100%; height: 100%; border: 0; }
+
+    .video-wide-wrap {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      margin-top: 14px;
+      border-radius: 14px;
+      border: 3px solid var(--primary);
+      background: #000;
+    }
+    .video-wide-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+    .yt-btn {
+      display: block;
+      margin-top: 10px;
+      padding: 12px;
+      background: #dc2626;
+      color: #fff;
+      text-align: center;
+      font-size: 18px;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 12px;
+    }
+
+    /* ========== PHÒNG GIẢ LẬP (SANDBOX) ========== */
+    .safe-banner {
+      background: #fef2f2;
+      border: 2px dashed var(--danger);
+      color: #991b1b;
+      padding: 10px 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .sim-switch {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .sim-switch button {
+      flex: 1;
+      min-width: 140px;
+      padding: 10px;
+      font-size: 16px;
+      font-weight: 700;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      cursor: pointer;
+    }
+
+    .sim-switch button.active {
+      border-color: var(--accent);
+      background: #fff7ed;
+      color: var(--accent);
+    }
+
+    /* Khung điện thoại giả lập */
+    .phone-frame {
+      max-width: 390px;
+      margin: 0 auto;
+      background: #fff;
+      border: 8px solid #1f2937;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.18);
+    }
+
+    .phone-top {
+      background: #1f2937;
+      color: #fff;
+      font-size: 13px;
+      padding: 6px 16px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .phone-screen {
+      padding: 16px;
+      min-height: 410px;
+      background: #f9fafb;
+    }
+
+    .sim-header {
+      background: var(--primary);
+      color: #fff;
+      padding: 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 18px;
+      margin-bottom: 14px;
+    }
+
+    .guide-bubble {
+      background: #fff7ed;
+      border: 2px solid var(--accent);
+      color: #9a3412;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* Mũi tên nhấp nháy chỉ dẫn từng bước */
+    .sim-item {
+      position: relative;
+      background: #fff;
+      border: 2px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .sim-btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      font-size: 18px;
+      font-weight: 800;
+      border: none;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .highlight-step {
+      border: 3px solid var(--accent) !important;
+      background: #ffedd5 !important;
+      animation: glow 1.2s infinite;
+    }
+
+    .arrow-hint {
+      display: inline-block;
+      color: var(--accent);
+      font-weight: 900;
+      margin-right: 6px;
+      animation: bounceX 0.9s infinite;
+    }
+
+    @keyframes glow {
+      0% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55); }
+      70% { box-shadow: 0 0 0 10px rgba(234, 88, 12, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(234, 88, 12, 0); }
+    }
+
+    @keyframes bounceX {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+
+    .sim-success {
+      text-align: center;
+      background: var(--safe-bg);
+      border: 2px solid var(--safe);
+      color: #14532d;
+      padding: 18px 14px;
+      border-radius: 16px;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 14px;
+      color: #4b5563;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kỹ năng số 1 phút & Sandbox</h1>
+      <p>Học nhanh dưới 60 giây • Thực hành giả lập an toàn, không sợ sai</p>
+    </header>
+
+    <!-- 2 TAB CHÍNH -->
+    <div class="tabs">
+      <button class="tab-btn active" id="tabLessons" onclick="switchTab('lessons')">📚 Học liệu 1 phút</button>
+      <button class="tab-btn" id="tabSandbox" onclick="switchTab('sandbox')">🛡️ Tập thao tác giả lập</button>
+    </div>
+
+    <!-- KHU VỰC 1: HỌC LIỆU KỸ NĂNG SỐ 1 PHÚT -->
+    <div id="sectionLessons" class="section active">
+      <div class="lesson-grid">
+        <div class="lesson-card" onclick="openLesson('vneid', this)">
+          <span class="badge">⏱ 45 giây</span>
+          <h3>📱 Cài đặt VNeID</h3>
+          <p>Tải ứng dụng và kích hoạt định danh điện tử.</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson('dvc', this)">
+          <span class="badge">⏱ 50 giây</span>
+          <h3>🏛️ Nộp hồ sơ dịch vụ công</h3>
+          <p>Gửi thủ tục hành chính trực tuyến tại nhà.</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson('hocphi', this)">
+          <span class="badge">⏱ 40 giây</span>
+          <h3>💳 Thanh toán học phí</h3>
+          <p>Đóng tiền học an toàn không dùng tiền mặt.</p>
+        </div>
+        <div class="lesson-card" onclick="openLesson('khambenh', this)">
+          <span class="badge">⏱ 45 giây</span>
+          <h3>🏥 Đặt lịch khám bệnh</h3>
+          <p>Đăng ký giờ khám trước, không phải chờ lâu.</p>
+        </div>
+      </div>
+
+      <div id="lessonDetail" class="detail-box"></div>
+    </div>
+
+    <!-- KHU VỰC 2: PHÒNG THỰC HÀNH GIẢ LẬP (SANDBOX) -->
+    <div id="sectionSandbox" class="section">
+      <div class="safe-banner">
+        🛡️ CHẾ ĐỘ TẬP LUYỆN AN TOÀN: Mọi thao tác ở đây chỉ là giả lập, KHÔNG trừ tiền thật và KHÔNG gửi hồ sơ thật.
+      </div>
+
+      <div class="sim-switch">
+        <button id="simBtnHocPhi" class="active" onclick="startSim('hocphi')">💳 Tập đóng học phí</button>
+        <button id="simBtnDvc" onclick="startSim('dvc')">🏛️ Tập nộp hồ sơ DVC</button>
+      </div>
+
+      <div class="phone-frame">
+        <div class="phone-top">
+          <span>09:30</span>
+          <span>MÔ PHỎNG AN TOÀN 📶 🔋</span>
+        </div>
+        <div class="phone-screen" id="simScreen"></div>
+      </div>
+    </div>
+
+    <div class="note">
+      Bình dân học vụ số • Thực hành thoải mái trên mọi điện thoại qua trình duyệt web (HTTPS).
+    </div>
+  </div>
+
+  <script>
+    // ====== CHUYỂN TAB CHÍNH ======
+    function switchTab(tab) {
+      document.getElementById('tabLessons').classList.toggle('active', tab === 'lessons');
+      document.getElementById('tabSandbox').classList.toggle('active', tab === 'sandbox');
+      document.getElementById('sectionLessons').classList.toggle('active', tab === 'lessons');
+      document.getElementById('sectionSandbox').classList.toggle('active', tab === 'sandbox');
+      if (tab === 'sandbox' && !document.getElementById('simScreen').innerHTML) {
+        startSim('hocphi');
+      }
+    }
+
+    // ====== DỮ LIỆU KHO HỌC LIỆU 1 PHÚT ======
+    const lessons = {
+      vneid: {
+        title: "📱 Cài đặt & kích hoạt VNeID (45 giây)",
+        steps: [
+          "Mở <b>CH Play</b> (Android) hoặc <b>App Store</b> (iPhone), tìm chữ <b>VNeID</b>.",
+          "Kiểm tra đúng biểu tượng của <b>Bộ Công an</b> rồi bấm <b>Cài đặt</b>.",
+          "Mở ứng dụng → chọn <b>Đăng ký</b> → quét mã QR trên thẻ Căn cước.",
+          "Nhập số điện thoại nhận mã xác nhận và tạo mật khẩu dễ nhớ."
+        ],
+        videoHtml: `
+          <div class="video-shorts-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/DKfZ1Hq-kbc"
+              title="Hướng dẫn cài đặt VNeID"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <a class="yt-btn" href="https://youtube.com/shorts/DKfZ1Hq-kbc" target="_blank" rel="noopener">▶️ Mở xem trực tiếp trên YouTube</a>
+        `
+      },
+      dvc: {
+        title: "🏛️ Nộp hồ sơ dịch vụ công (50 giây)",
+        steps: [
+          "Truy cập Cổng Dịch vụ công Quốc gia → chọn <b>Đăng nhập bằng VNeID</b>.",
+          "Gõ tên thủ tục cần làm vào ô tìm kiếm (ví dụ: khai sinh, cư trú).",
+          "Điền thông tin cá nhân và chụp ảnh giấy tờ rõ nét tải lên.",
+          "Bấm <b>Nộp hồ sơ</b> và lưu lại mã số để theo dõi kết quả."
+        ],
+        videoHtml: `
+          <div class="video-wide-wrap">
+            <iframe
+              src="https://www.youtube.com/embed/yMENODO2I5g"
+              title="Video hướng dẫn dịch vụ công"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <a class="yt-btn" href="https://youtu.be/yMENODO2I5g" target="_blank" rel="noopener">▶️ Mở xem trực tiếp trên YouTube</a>
+        `
+      },
+      hocphi: {
+        title: "💳 Thanh toán học phí không tiền mặt (40 giây)",
+        steps: [
+          "Mở ứng dụng ngân hàng hoặc ví điện tử chính chủ.",
+          "Chọn mục <b>Thanh toán hóa đơn</b> → chọn <b>Học phí / Giáo dục</b>.",
+          "Chọn đúng tên trường, nhập mã học sinh và kiểm tra <b>tên con + số tiền</b>.",
+          "Xác nhận thanh toán và lưu ảnh biên lai."
+        ],
+        videoHtml: `
+          <button class="sim-btn" onclick="switchTab('sandbox'); startSim('hocphi');">
+            👉 Vào tập thao tác giả lập đóng học phí ngay
+          </button>
+        `
+      },
+      khambenh: {
+        title: "🏥 Đặt lịch khám bệnh trực tuyến (45 giây)",
+        steps: [
+          "Mở ứng dụng đặt lịch của bệnh viện (hoặc mục Sổ sức khỏe điện tử trên VNeID).",
+          "Chọn <b>Đặt lịch khám</b> → chọn chuyên khoa muốn khám.",
+          "Chọn ngày, giờ khám phù hợp và điền số thẻ Bảo hiểm y tế.",
+          "Chụp lại màn hình phiếu hẹn điện tử để đưa khi đến bệnh viện."
+        ],
+        videoHtml: ""
+      }
+    };
+
+    function openLesson(key, cardEl) {
+      document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('selected'));
+      if (cardEl) cardEl.classList.add('selected');
+
+      const data = lessons[key];
+      const box = document.getElementById('lessonDetail');
+      const stepsHtml = data.steps.map(s => `<li>${s}</li>`).join('');
+      box.innerHTML = `
+        <h2>${data.title}</h2>
+        <ol class="step-list">${stepsHtml}</ol>
+        ${data.videoHtml}
+      `;
+      box.style.display = 'block';
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // ====== PHÒNG THỰC HÀNH GIẢ LẬP (SANDBOX) ======
+    let currentSim = 'hocphi';
+    let simStep = 1;
+
+    function startSim(type) {
+      currentSim = type;
+      simStep = 1;
+      document.getElementById('simBtnHocPhi').classList.toggle('active', type === 'hocphi');
+      document.getElementById('simBtnDvc').classList.toggle('active', type === 'dvc');
+      renderSim();
+    }
+
+    function nextSimStep() {
+      simStep += 1;
+      renderSim();
+    }
+
+    function renderSim() {
+      const screen = document.getElementById('simScreen');
+
+      if (currentSim === 'hocphi') {
+        if (simStep === 1) {
+          screen.innerHTML = `
+            <div class="sim-header">NGÂN HÀNG GIẢ LẬP</div>
+            <div class="guide-bubble">Bước 1/4: Bác bấm vào ô "Thanh toán học phí" có mũi tên đang chỉ nhé!</div>
+            <div class="sim-item" onclick="alert('Đây là ô Chuyển tiền. Bác hãy bấm ô Thanh toán học phí có viền cam nhé!')">💸 Chuyển tiền</div>
+            <div class="sim-item highlight-step" onclick="nextSimStep()">
+              <span class="arrow-hint">👉</span> <b>🏫 Thanh toán học phí</b>
+            </div>
+            <div class="sim-item" onclick="alert('Bác hãy bấm vào ô Thanh toán học phí đang nhấp nháy nhé!')">💡 Tiền điện, nước</div>
+          `;
+        } else if (simStep === 2) {
+          screen.innerHTML = `
+            <div class="sim-header">CHỌN THÔNG TIN HỌC SINH</div>
+            <div class="guide-bubble">Bước 2/4: Bác kiểm tra đúng tên học sinh giả lập rồi bấm nút "Tiếp tục" bên dưới.</div>
+            <div class="sim-item">
+              <b>Trường:</b> Tiểu học Mẫu (Giả lập)<br>
+              <b>Học sinh:</b> Nguyễn Minh An – Lớp 4<br>
+              <b>Số tiền:</b> <span style="color:#dc2626; font-weight:800;">0 đ (Tiền giả lập)</span>
+            </div>
+            <button class="sim-btn highlight-step" onclick="nextSimStep()">
+              <span class="arrow-hint">👉</span> Tiếp tục
+            </button>
+          `;
+        } else if (simStep === 3) {
+          screen.innerHTML = `
+            <div class="sim-header">XÁC NHẬN MÃ OTP GIẢ LẬP</div>
+            <div class="guide-bubble">Bước 3/4: Khi giao dịch thật, tuyệt đối KHÔNG đọc mã OTP cho người lạ. Ở đây bác bấm nút "Xác nhận thanh toán".</div>
+            <div class="sim-item" style="text-align:center; font-size:24px; letter-spacing:6px; font-weight:800;">
+              1 2 3 4 5 6
+            </div>
+            <button class="sim-btn highlight-step" onclick="nextSimStep()">
+              <span class="arrow-hint">👉</span> Xác nhận thanh toán
+            </button>
+          `;
+        } else {
+          screen.innerHTML = `
+            <div class="sim-success">
+              <div style="font-size:44px;">🎉</div>
+              <h3 style="margin:6px 0;">HOÀN THÀNH XUẤT SẮC!</h3>
+              <p style="margin:6px 0 12px 0; font-size:17px;">Bác đã tập đóng học phí thành công và rất an toàn (không mất đồng nào).</p>
+              <button class="sim-btn" onclick="startSim('hocphi')">🔄 Tập lại từ đầu</button>
+            </div>
+          `;
+        }
+      } else if (currentSim === 'dvc') {
+        if (simStep === 1) {
+          screen.innerHTML = `
+            <div class="sim-header">DỊCH VỤ CÔNG GIẢ LẬP</div>
+            <div class="guide-bubble">Bước 1/3: Bác bấm vào mục "Đăng nhập bằng VNeID" có viền cam nhé!</div>
+            <div class="sim-item highlight-step" onclick="nextSimStep()">
+              <span class="arrow-hint">👉</span> <b>📱 Đăng nhập bằng VNeID</b>
+            </div>
+            <div class="sim-item" onclick="alert('Bác hãy bấm vào ô Đăng nhập bằng VNeID nhé!')">🔍 Tra cứu hồ sơ</div>
+          `;
+        } else if (simStep === 2) {
+          screen.innerHTML = `
+            <div class="sim-header">NỘP HỒ SƠ GIẢ LẬP</div>
+            <div class="guide-bubble">Bước 2/3: Bác kiểm tra giấy tờ đã chọn rồi bấm nút "Nộp hồ sơ ngay".</div>
+            <div class="sim-item">
+              <b>Thủ tục:</b> Đăng ký tạm trú (Mẫu)<br>
+              <b>Tệp đính kèm:</b> anh-can-cuoc-mau.jpg ✅
+            </div>
+            <button class="sim-btn highlight-step" onclick="nextSimStep()">
+              <span class="arrow-hint">👉</span> Nộp hồ sơ ngay
+            </button>
+          `;
+        } else {
+          screen.innerHTML = `
+            <div class="sim-success">
+              <div style="font-size:44px;">🎉</div>
+              <h3 style="margin:6px 0;">NỘP THỬ THÀNH CÔNG!</h3>
+              <p style="margin:6px 0 12px 0; font-size:17px;">Mã hồ sơ giả lập: <b>HS-000123</b>.<br>Bác đã nắm rõ quy trình nộp hồ sơ trực tuyến rồi ạ!</p>
+              <button class="sim-btn" onclick="startSim('dvc')">🔄 Tập lại từ đầu</button>
+            </div>
+          `;
+        }
+      }
+    }
+  </script>
+</body>
+</html></pre>
+        </body>
+    </html>
